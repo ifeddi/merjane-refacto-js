@@ -1,10 +1,6 @@
-/* eslint-disable no-await-in-loop */
-import {eq} from 'drizzle-orm';
 import fastifyPlugin from 'fastify-plugin';
 import {serializerCompiler, validatorCompiler, type ZodTypeProvider} from 'fastify-type-provider-zod';
 import {z} from 'zod';
-import {orders} from '@/db/schema.js';
-import {toDomainProduct} from '@/db/mappers/product.mapper.js';
 
 export const myController = fastifyPlugin(async server => {
 	// Add schema validator and serializer
@@ -18,30 +14,11 @@ export const myController = fastifyPlugin(async server => {
 			}),
 		},
 	}, async (request, reply) => {
-		const dbse = server.diContainer.resolve('db');
-		const ps = server.diContainer.resolve('ps');
-		const order = (await dbse.query.orders
-			.findFirst({
-				where: eq(orders.id, request.params.orderId),
-				with: {
-					products: {
-						columns: {},
-						with: {
-							product: true,
-						},
-					},
-				},
-			}))!;
-		console.log(order);
-		const {products: productList} = order;
+		const {orderId} = request.params;
+		const orderService = server.diContainer.resolve('orderService');
 
-		if (productList) {
-			for (const {product} of productList) {
-				await ps.processOrderedProduct(toDomainProduct(product));
-			}
-		}
+		await orderService.processOrder(orderId);
 
-		await reply.send({orderId: order.id});
+		await reply.send({orderId});
 	});
 });
-

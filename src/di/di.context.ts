@@ -5,6 +5,7 @@ import {type INotificationService} from '@/services/notifications.port.js';
 import {NotificationService} from '@/services/impl/notification.service.js';
 import {type Database} from '@/db/type.js';
 import {ProductService} from '@/services/impl/product.service.js';
+import {OrderService} from '@/services/impl/order.service.js';
 import {type IClock} from '@/services/clock.port.js';
 import {SystemClock} from '@/services/impl/system-clock.js';
 import {type IProductRepository} from '@/services/product.repository.port.js';
@@ -22,6 +23,7 @@ declare module '@fastify/awilix' {
 		clock: IClock;
 		productRepository: IProductRepository;
 		orderRepository: IOrderRepository;
+		orderService: OrderService;
 	}
 }
 
@@ -48,6 +50,9 @@ export async function configureDiContext(
 	});
 	diContainer.register({
 		ps: asClass(ProductService),
+	});
+	diContainer.register({
+		orderService: asClass(OrderService),
 	});
 }
 
