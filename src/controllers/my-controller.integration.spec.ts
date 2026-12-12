@@ -73,6 +73,13 @@ describe('MyController Integration Tests', () => {
 		expectNoNotification();
 	});
 
+	it('responds 404 when the order does not exist', async () => {
+		const response = await processOrder(999);
+
+		expect(response.status).toBe(404);
+		expect(response.body).toEqual({message: 'Order 999 not found'});
+	});
+
 	it('processes every product of the order', async () => {
 		const {orderId, productIds} = createOrder([
 			normal({available: 3}),
