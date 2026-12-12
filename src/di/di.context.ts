@@ -7,6 +7,10 @@ import {type Database} from '@/db/type.js';
 import {ProductService} from '@/services/impl/product.service.js';
 import {type IClock} from '@/services/clock.port.js';
 import {SystemClock} from '@/services/impl/system-clock.js';
+import {type IProductRepository} from '@/services/product.repository.port.js';
+import {type IOrderRepository} from '@/services/order.repository.port.js';
+import {DrizzleProductRepository} from '@/db/repositories/drizzle-product.repository.js';
+import {DrizzleOrderRepository} from '@/db/repositories/drizzle-order.repository.js';
 
 declare module '@fastify/awilix' {
 
@@ -16,6 +20,8 @@ declare module '@fastify/awilix' {
 		ns: INotificationService;
 		ps: ProductService;
 		clock: IClock;
+		productRepository: IProductRepository;
+		orderRepository: IOrderRepository;
 	}
 }
 
@@ -33,6 +39,12 @@ export async function configureDiContext(
 	});
 	diContainer.register({
 		clock: asClass(SystemClock),
+	});
+	diContainer.register({
+		productRepository: asClass<IProductRepository>(DrizzleProductRepository),
+	});
+	diContainer.register({
+		orderRepository: asClass<IOrderRepository>(DrizzleOrderRepository),
 	});
 	diContainer.register({
 		ps: asClass(ProductService),

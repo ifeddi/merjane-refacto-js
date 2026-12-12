@@ -9,6 +9,7 @@ import {type IClock} from '../clock.port.js';
 import {createDatabaseMock, cleanUp} from '../../utils/test-utils/database-tools.ts.js';
 import {ProductService} from './product.service.js';
 import {toDomainProduct} from '@/db/mappers/product.mapper.js';
+import {DrizzleProductRepository} from '@/db/repositories/drizzle-product.repository.js';
 import {products, type Product} from '@/db/schema.js';
 import {type Database} from '@/db/type.js';
 
@@ -29,7 +30,7 @@ describe('ProductService Tests', () => {
 		const fixedClock: IClock = {now: () => NOW};
 		productService = new ProductService({
 			ns: notificationServiceMock,
-			db: databaseMock,
+			productRepository: new DrizzleProductRepository({db: databaseMock}),
 			clock: fixedClock,
 		});
 	});
