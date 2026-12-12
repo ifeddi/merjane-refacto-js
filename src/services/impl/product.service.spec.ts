@@ -29,7 +29,7 @@ describe('ProductService Tests', () => {
 		notificationServiceMock = mockDeep<INotificationService>();
 		const fixedClock: IClock = {now: () => NOW};
 		productService = new ProductService({
-			ns: notificationServiceMock,
+			notificationService: notificationServiceMock,
 			productRepository: new DrizzleProductRepository({db: databaseMock}),
 			clock: fixedClock,
 		});

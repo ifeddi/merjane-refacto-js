@@ -28,7 +28,7 @@ describe('OrderService', () => {
 	beforeEach(() => {
 		orderRepositoryMock = mockDeep<IOrderRepository>();
 		productServiceMock = mockDeep<ProductService>();
-		orderService = new OrderService({orderRepository: orderRepositoryMock, ps: productServiceMock});
+		orderService = new OrderService({orderRepository: orderRepositoryMock, productService: productServiceMock});
 	});
 
 	it('processes every product of the order', async () => {

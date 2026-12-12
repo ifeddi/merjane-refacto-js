@@ -6,12 +6,12 @@ import {type Product} from '@/domain/product.js';
 import {orderProduct, type ProductNotification} from '@/domain/product-ordering.js';
 
 export class ProductService {
-	private readonly ns: INotificationService;
+	private readonly notificationService: INotificationService;
 	private readonly productRepository: IProductRepository;
 	private readonly clock: IClock;
 
-	public constructor({ns, productRepository, clock}: Pick<Cradle, 'ns' | 'productRepository' | 'clock'>) {
-		this.ns = ns;
+	public constructor({notificationService, productRepository, clock}: Pick<Cradle, 'notificationService' | 'productRepository' | 'clock'>) {
+		this.notificationService = notificationService;
 		this.productRepository = productRepository;
 		this.clock = clock;
 	}
@@ -28,17 +28,17 @@ export class ProductService {
 	private notify(notification: ProductNotification): void {
 		switch (notification.type) {
 			case 'DELAY': {
-				this.ns.sendDelayNotification(notification.leadTime, notification.productName);
+				this.notificationService.sendDelayNotification(notification.leadTime, notification.productName);
 				break;
 			}
 
 			case 'OUT_OF_STOCK': {
-				this.ns.sendOutOfStockNotification(notification.productName);
+				this.notificationService.sendOutOfStockNotification(notification.productName);
 				break;
 			}
 
 			case 'EXPIRATION': {
-				this.ns.sendExpirationNotification(notification.productName, notification.expiryDate);
+				this.notificationService.sendExpirationNotification(notification.productName, notification.expiryDate);
 				break;
 			}
 		}

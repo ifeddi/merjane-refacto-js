@@ -13,9 +13,9 @@ export class OrderService {
 	private readonly orderRepository: IOrderRepository;
 	private readonly productService: ProductService;
 
-	public constructor({orderRepository, ps}: Pick<Cradle, 'orderRepository' | 'ps'>) {
+	public constructor({orderRepository, productService}: Pick<Cradle, 'orderRepository' | 'productService'>) {
 		this.orderRepository = orderRepository;
-		this.productService = ps;
+		this.productService = productService;
 	}
 
 	public async processOrder(orderId: number): Promise<void> {
