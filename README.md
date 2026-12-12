@@ -1,3 +1,5 @@
+> **Refactoring** : la démarche, l'architecture, la stratégie de tests et les limites connues sont décrites dans [NOTES.md](NOTES.md).
+
 ### Consignes JS:
 
 - Si probleme de version pnpm, utiliser `corepack enable pnpm` qui devrait automatiquement utiliser la bonne version
